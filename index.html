@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Análisis de Red - UPEA</title>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏢 Sistema de Análisis de Red de Servidores</h1>
+            <h2>Universidad Pública de El Alto - Ingeniería de Sistemas</h2>
+            <p>DFS • BFS • Kruskal • Prim</p>
+        </div>
+
+        <div class="grid">
+            <!-- Información inicial -->
+            <div class="card">
+                <h3>📊 Información del Grafo</h3>
+                <div id="grafoInfo"></div>
+                <button class="btn" onclick="mostrarGrafo()">🔄 Mostrar Grafo</button>
+            </div>
+
+            <!-- Agregar datos -->
+            <div class="card">
+                <h3>➕ Agregar Datos</h3>
+                <div>
+                    <label>Nuevo Nodo:</label>
+                    <input type="text" id="nuevoNodo" placeholder="Ej: H">
+                    <button class="btn" onclick="agregarNodo()">Agregar Nodo</button>
+                </div>
+                <div style="margin-top: 15px;">
+                    <label>Nueva Arista:</label><br>
+                    <input type="text" id="origen" placeholder="Origen (Ej: A)">
+                    <input type="text" id="destino" placeholder="Destino (Ej: B)">
+                    <input type="number" id="peso" placeholder="Peso (Ej: 5)">
+                    <button class="btn" onclick="agregarArista()">Agregar Arista</button>
+                </div>
+            </div>
+
+            <!-- DFS -->
+            <div class="card">
+                <h3>🔍 DFS</h3>
+                <button class="btn" onclick="ejecutarDFS()">▶ Ejecutar DFS</button>
+                <div class="resultado" id="dfsResultado">Esperando ejecución...</div>
+            </div>
+
+            <!-- BFS -->
+            <div class="card">
+                <h3>📏 BFS</h3>
+                <button class="btn" onclick="ejecutarBFS()">▶ Ejecutar BFS</button>
+                <div class="resultado" id="bfsResultado">Esperando ejecución...</div>
+            </div>
+
+            <!-- Kruskal -->
+            <div class="card">
+                <h3>🌳 Kruskal</h3>
+                <button class="btn" onclick="ejecutarKruskal()">▶ Ejecutar Kruskal</button>
+                <div class="resultado" id="kruskalResultado">Esperando ejecución...</div>
+            </div>
+        </div>
+
+        <!-- Comparación -->
+        <div class="comparison">
+            <h3>⚖ Comparación de Kruskal vs Prim</h3>
+            <button class="btn btn-success" onclick="compararAlgoritmos()">🔄 Comparar</button>
+            <pre id="comparisonResults">Esperando comparación...</pre>
+        </div>
+
+        <!-- Visualización -->
+        <div class="graph-container">
+            <h3>📈 Visualización del Grafo</h3>
+            <div id="networkGraph"></div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="script_grafo.js"></script>
+    <script src="script_dfs.js"></script>
+    <script src="script_bfs.js"></script>
+    <script src="script_kruskal.js"></script>
+    <script src="script_comparacio.js"></script>
+</body>
+</html>

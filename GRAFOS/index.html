@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Análisis de Red - UPEA</title>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏢 Sistema de Análisis de Red de Servidores</h1>
+            <h2>Universidad Pública de El Alto - Ingeniería de Sistemas</h2>
+            <p>DFS • BFS • Algoritmo de Kruskal</p>
+        </div>
+
+        <div class="grid">
+            <div class="card">
+                <h3>📊 Información del Grafo</h3>
+                <div id="grafoInfo">
+                    <p><strong>Nodos:</strong> A, B, C, D, E, F, G</p>
+                    <p><strong>Aristas con costos:</strong></p>
+                    <ul>
+                        <li>A-B (4ms), A-C (3ms), B-C (1ms)</li>
+                        <li>B-D (2ms), C-D (4ms), C-E (5ms)</li>
+                        <li>D-E (1ms), D-F (6ms), E-F (2ms)</li>
+                        <li>E-G (3ms), F-G (4ms)</li>
+                    </ul>
+                </div>
+                <button class="btn" onclick="mostrarGrafo()">🔄 Mostrar Grafo</button>
+            </div>
+
+            <div class="card">
+                <h3>🔍 DFS - Depth First Search</h3>
+                <button class="btn" onclick="ejecutarDFS()">▶ Ejecutar DFS</button>
+                <div class="resultado" id="dfsResultado">Esperando ejecución...</div>
+            </div>
+
+            <div class="card">
+                <h3>📏 BFS - Breadth First Search</h3>
+                <button class="btn" onclick="ejecutarBFS()">▶ Ejecutar BFS</button>
+                <div class="resultado" id="bfsResultado">Esperando ejecución...</div>
+            </div>
+
+            <div class="card">
+                <h3>🌳 Algoritmo de Kruskal</h3>
+                <button class="btn" onclick="ejecutarKruskal()">▶ Ejecutar Kruskal</button>
+                <div class="resultado" id="kruskalResultado">Esperando ejecución...</div>
+            </div>
+        </div>
+        <div class="comparison">
+            <h3>⚖ Comparación MST</h3>
+            <button class="btn" onclick="compararAlgoritmos()">🔄 Comparar Kruskal vs Prim</button>
+            <div class="comparison-grid">
+                <pre id="kruskalComparison">Esperando...</pre>
+                <pre id="primComparison">Esperando...</pre>
+            </div>
+        </div>
+
+        <div class="graph-container">
+            <h3>📈 Visualización del Grafo</h3>
+            <div id="networkGraph"></div>
+        </div>
+    </div>
+
+    <script src="grafo.js"></script>
+    <script src="dfs.js"></script>
+    <script src="bfs.js"></script>
+    <script src="kruskal.js"></script>
+    <script src="script_comparacion.js"></script>
+    <script>window.onload = mostrarGrafo;</script>
+</body>
+</html>
